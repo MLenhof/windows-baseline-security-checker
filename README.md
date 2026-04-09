@@ -4,7 +4,7 @@
 
 Windows Baseline Checker is a Python-based Windows security assessment tool that evaluates a system against a configurable security baseline.
 
-The project is designed to help assess core workstation and endpoint security controls such as:
+The project is designed to assess core workstation and endpoint security controls such as:
 
 - access control
 - system hardening
@@ -12,7 +12,7 @@ The project is designed to help assess core workstation and endpoint security co
 - encryption
 - update posture
 
-The tool collects system data with PowerShell, evaluates that data against expected policy from a configuration file, and generates structured reports in JSON and CSV format.
+The tool collects system data with PowerShell, evaluates that data against expected policy from a configuration file, and generates structured reports in JSON, CSV, and PDF format.
 
 This project is intentionally built as both:
 
@@ -22,8 +22,6 @@ This project is intentionally built as both:
 ---
 
 ## Current Checks
-
-The tool currently includes the following checks:
 
 ### Access Control
 - RDP enabled / NLA required
@@ -46,34 +44,125 @@ The tool currently includes the following checks:
 
 ## Project Structure
 
-```text
 windows_baseline_checker/
-│
-├── main.py
-├── checks/
-│   ├── firewall_check.py
-│   ├── rdp_nla_check.py
-│   ├── local_admins_check.py
-│   ├── bitlocker_check.py
-│   ├── guest_account_check.py
-│   ├── defender_check.py
-│   ├── inactivity_timeout_check.py
-│   ├── password_policy_check.py
-│   ├── account_lockout_check.py
-│   ├── windows_update_check.py
-│   └── removable_media_check.py
-│
-├── config/
-│   └── baseline.json
-│
-├── models/
-│   └── finding.py
-│
-├── utils/
-│   ├── powershell.py
-│   ├── config_loader.py
-│   ├── config_validator.py
-│   └── report_writer.py
-│
-├── reports/
-└── README.md
+
+- main.py
+- generate_pdf_from_json.py
+- requirements.txt
+- .gitignore
+- README.md
+
+checks/
+- firewall_check.py
+- rdp_nla_check.py
+- local_admins_check.py
+- bitlocker_check.py
+- guest_account_check.py
+- defender_check.py
+- inactivity_timeout_check.py
+- password_policy_check.py
+- account_lockout_check.py
+- windows_update_check.py
+- removable_media_check.py
+
+config/
+- baseline.example.json
+- baseline.json (local only)
+
+models/
+- finding.py
+
+sample_reports/
+- sanitized_security_report.json
+- sanitized_security_report.pdf
+
+utils/
+- powershell.py
+- config_loader.py
+- config_validator.py
+- report_writer.py
+- pdf_report.py
+
+reports/ (generated output, ignored)
+
+---
+
+## Design Approach
+
+- Modular checks (each control isolated)
+- Standardized findings
+- Config-driven policy
+- Multi-format reporting (JSON, CSV, PDF)
+
+---
+
+## Configuration Model
+
+The tool uses config/baseline.json to define expected security posture.
+
+Validation ensures:
+- required keys exist
+- correct data types
+- reasonable values
+
+---
+
+## Report Output
+
+Each scan generates:
+
+- JSON report
+- CSV report
+- PDF report
+
+The PDF includes:
+- Executive summary
+- What this means
+- Risk snapshot
+- Top 5 recommended actions
+- Detailed findings
+
+---
+
+## Requirements
+
+- Windows
+- Python 3.10+
+- PowerShell
+- reportlab
+
+Install:
+
+pip install -r requirements.txt
+
+---
+
+## How to Run
+
+python main.py
+
+---
+
+## Generate PDF from Existing JSON
+
+python generate_pdf_from_json.py
+
+---
+
+## Limitations
+
+- Not a full vulnerability scanner
+- Some checks require admin
+- Update posture != fully patched system
+- Local policy may differ from domain policy
+
+---
+
+## Purpose
+
+This project demonstrates:
+
+- baseline security assessment
+- structured reporting
+- defensive automation
+- Windows security evaluation
