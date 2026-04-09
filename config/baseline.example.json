@@ -1,0 +1,14 @@
+{
+    "approved_local_admins": [
+        "Administrator",
+        "Domain Admins"
+    ],
+    "max_inactivity_timeout_seconds": 900,
+    "min_password_length": 8,
+    "require_password_complexity": true,
+    "lockout_threshold": 5,
+    "lockout_duration_minutes": 15,
+    "lockout_reset_minutes": 15,
+    "require_automatic_updates": true,
+    "block_usb_storage": true
+}

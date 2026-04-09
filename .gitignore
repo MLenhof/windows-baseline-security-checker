@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Reports (generated)
+reports/
+
+# Config (real one)
+config/baseline.json
+
+# OS files
+.DS_Store
+Thumbs.db

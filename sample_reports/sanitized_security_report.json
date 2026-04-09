@@ -1,0 +1,262 @@
+{
+    "report_info": {
+        "generated_at": "2026-04-09T08:54:41.354577",
+        "hostname": "Sample_System",
+        "overall_risk": "HIGH"
+    },
+    "summary": {
+        "total_checks": 11,
+        "pass": 6,
+        "warning": 0,
+        "fail": 4,
+        "error": 1
+    },
+    "top_fixes": [
+        {
+            "check_id": "INACT-001",
+            "name": "Inactivity Timeout",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "recommendation": "Configure the inactivity timeout to 900 seconds or less.",
+            "business_impact": "If inactivity lock is not configured, unattended sessions may remain accessible and increase the risk of unauthorized use."
+        },
+        {
+            "check_id": "PWD-001",
+            "name": "Password Policy",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "recommendation": "Update password policy to meet minimum length and complexity requirements.",
+            "business_impact": "Weak password policy increases the risk of unauthorized access through guessable or easily cracked passwords."
+        },
+        {
+            "check_id": "LOCKOUT-001",
+            "name": "Account Lockout Policy",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "recommendation": "Update account lockout policy to meet baseline requirements.",
+            "business_impact": "Weak lockout settings can make it easier for repeated login attempts to succeed and increase the risk of brute-force attacks."
+        },
+        {
+            "check_id": "USB-001",
+            "name": "Removable Media Restrictions",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "recommendation": "Disable USB mass storage access if removable media should be restricted in this environment.",
+            "business_impact": "Allowing USB storage increases the risk of malware introduction and unauthorized transfer of sensitive data."
+        },
+        {
+            "check_id": "BL-001",
+            "name": "BitLocker Status",
+            "status": "ERROR",
+            "severity": "MEDIUM",
+            "recommendation": "Verify BitLocker cmdlet availability, PowerShell access, and permissions, then rerun the check.",
+            "business_impact": "Data-at-rest protection could not be fully assessed because the tool was unable to determine BitLocker status."
+        }
+    ],
+    "findings": [
+        {
+            "check_id": "FW-001",
+            "name": "Windows Firewall Enabled",
+            "category": "Network Security",
+            "status": "PASS",
+            "severity": "LOW",
+            "description": "Checks whether Windows Firewall is enabled for Domain, Private, and Public profiles.",
+            "explanation": "Windows Firewall is enabled for Domain, Private, and Public profiles.",
+            "evidence": {
+                "domain_profile": true,
+                "private_profile": true,
+                "public_profile": true
+            },
+            "recommendation": "No action required.",
+            "business_impact": "An enabled firewall helps reduce exposure to unauthorized network access and limits unnecessary network risk.",
+            "timestamp": "2026-04-09T08:54:32.441329"
+        },
+        {
+            "check_id": "RDP-001",
+            "name": "RDP with NLA",
+            "category": "Access Control",
+            "status": "PASS",
+            "severity": "LOW",
+            "description": "Checks whether Remote Desktop is enabled and, if enabled, whether Network Level Authentication (NLA) is required.",
+            "explanation": "Remote Desktop is disabled.",
+            "evidence": {
+                "rdp_enabled": false,
+                "nla_required": true,
+                "raw_fDenyTSConnections": 1,
+                "raw_UserAuthentication": 1
+            },
+            "recommendation": "No action required.",
+            "business_impact": "Remote access exposure is reduced because Remote Desktop is disabled.",
+            "timestamp": "2026-04-09T08:54:32.774563"
+        },
+        {
+            "check_id": "ADMIN-001",
+            "name": "Local Administrator Accounts",
+            "category": "Access Control",
+            "status": "PASS",
+            "severity": "LOW",
+            "description": "Checks membership of the local Administrators group and identifies unexpected admin accounts.",
+            "explanation": "No unexpected members were found in the local Administrators group.",
+            "evidence": {
+                "total_admin_members": 2,
+                "admin_members": [
+                    {
+                        "name": "Lenhof_Mike\\Administrator",
+                        "object_class": "User"
+                    },
+                    {
+                        "name": "LENHOF_MIKE\\Lenho",
+                        "object_class": "User"
+                    }
+                ],
+                "approved_local_admins": [
+                    "administrator",
+                    "domain admins",
+                    "lenho"
+                ],
+                "unexpected_admins": []
+            },
+            "recommendation": "No action required.",
+            "business_impact": "Restricting administrator access helps reduce the risk of unauthorized system changes and privilege misuse.",
+            "timestamp": "2026-04-09T08:54:33.115520"
+        },
+        {
+            "check_id": "BL-001",
+            "name": "BitLocker Status",
+            "category": "System Hardening",
+            "status": "ERROR",
+            "severity": "MEDIUM",
+            "description": "Checks BitLocker protection status for the operating system drive (C:).",
+            "explanation": "Unable to determine BitLocker status for the operating system drive.",
+            "evidence": {
+                "error_message": "PowerShell command completed successfully but returned no output. STDERR: Get-CimInstance : Access denied \nAt C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\BitLocker\\BitLocker.psm1:144 char:13\n+             Get-CimInstance `\n+             ~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : PermissionDenied: (root\\cimv2\\Secu...cryptableVolume:String) [Get-CimInstance], CimException\n    + FullyQualifiedErrorId : HRESULT 0x80041003,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand\n \nGet-Win32EncryptableVolumeInternal : C: does not have an associated BitLocker volume.\nAt C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\BitLocker\\BitLocker.psm1:344 char:35\n+ ... bleVolume = Get-Win32EncryptableVolumeInternal -MountPoint $MountPoin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [Write-Error], COMException\n    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException,Get-Win32EncryptableVolumeInternal."
+            },
+            "recommendation": "Verify BitLocker cmdlet availability, PowerShell access, and permissions, then rerun the check.",
+            "business_impact": "Data-at-rest protection could not be fully assessed because the tool was unable to determine BitLocker status.",
+            "timestamp": "2026-04-09T08:54:38.749300"
+        },
+        {
+            "check_id": "GUEST-001",
+            "name": "Guest Account Disabled",
+            "category": "Access Control",
+            "status": "PASS",
+            "severity": "LOW",
+            "description": "Checks whether the built-in Guest account is disabled.",
+            "explanation": "The built-in Guest account is disabled.",
+            "evidence": {
+                "account_name": "Guest",
+                "enabled": false
+            },
+            "recommendation": "No action required.",
+            "business_impact": "Disabling the Guest account reduces the risk of unauthorized access through a default low-control account.",
+            "timestamp": "2026-04-09T08:54:39.044610"
+        },
+        {
+            "check_id": "DEF-001",
+            "name": "Microsoft Defender Status",
+            "category": "Endpoint Protection",
+            "status": "PASS",
+            "severity": "LOW",
+            "description": "Checks Microsoft Defender Antivirus and real-time protection status.",
+            "explanation": "Microsoft Defender is enabled and real-time protection is active.",
+            "evidence": {
+                "real_time_protection_enabled": true,
+                "antivirus_service_enabled": true
+            },
+            "recommendation": "No action required.",
+            "business_impact": "Active endpoint protection helps reduce the risk of malware infection and improves the system's ability to detect malicious activity.",
+            "timestamp": "2026-04-09T08:54:39.975049"
+        },
+        {
+            "check_id": "INACT-001",
+            "name": "Inactivity Timeout",
+            "category": "Access Control",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "description": "Checks whether the interactive logon machine inactivity limit is set to an acceptable value.",
+            "explanation": "The interactive logon machine inactivity limit is not configured.",
+            "evidence": {
+                "inactivity_timeout_seconds": null,
+                "max_allowed_timeout_seconds": 900
+            },
+            "recommendation": "Configure the inactivity timeout to 900 seconds or less.",
+            "business_impact": "If inactivity lock is not configured, unattended sessions may remain accessible and increase the risk of unauthorized use.",
+            "timestamp": "2026-04-09T08:54:40.290403"
+        },
+        {
+            "check_id": "PWD-001",
+            "name": "Password Policy",
+            "category": "Access Control",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "description": "Checks password policy settings including minimum length and password complexity.",
+            "explanation": "Minimum password length is 0, which is below required 8. Password complexity is disabled.",
+            "evidence": {
+                "minimum_password_length": 0,
+                "required_minimum_length": 8,
+                "complexity_enabled": false,
+                "complexity_required": true
+            },
+            "recommendation": "Update password policy to meet minimum length and complexity requirements.",
+            "business_impact": "Weak password policy increases the risk of unauthorized access through guessable or easily cracked passwords.",
+            "timestamp": "2026-04-09T08:54:40.540708"
+        },
+        {
+            "check_id": "LOCKOUT-001",
+            "name": "Account Lockout Policy",
+            "category": "Access Control",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "description": "Checks account lockout policy settings.",
+            "explanation": "Lockout threshold is 10, which is higher than allowed 5. Lockout duration is 10 minutes, below required 15. Reset lockout counter is 10 minutes, below required 15.",
+            "evidence": {
+                "lockout_threshold": 10,
+                "required_threshold": 5,
+                "lockout_duration_minutes": 10,
+                "required_duration_minutes": 15,
+                "reset_lockout_minutes": 10,
+                "required_reset_minutes": 15
+            },
+            "recommendation": "Update account lockout policy to meet baseline requirements.",
+            "business_impact": "Weak lockout settings can make it easier for repeated login attempts to succeed and increase the risk of brute-force attacks.",
+            "timestamp": "2026-04-09T08:54:40.772044"
+        },
+        {
+            "check_id": "WU-001",
+            "name": "Windows Update Posture",
+            "category": "System Hardening",
+            "status": "PASS",
+            "severity": "LOW",
+            "description": "Checks Windows Update posture, including service state, automatic update policy, and whether a reboot is pending.",
+            "explanation": "Windows Update service is not disabled, automatic updates are not disabled by policy, and no pending reboot was detected.",
+            "evidence": {
+                "windows_update_service_status": "Stopped",
+                "windows_update_service_start_type": "Manual",
+                "no_auto_update_policy": null,
+                "automatic_updates_enabled": true,
+                "pending_reboot": false,
+                "require_automatic_updates": true
+            },
+            "recommendation": "No action required.",
+            "business_impact": "A healthy update posture helps reduce the risk of known vulnerabilities remaining unpatched.",
+            "timestamp": "2026-04-09T08:54:41.069585"
+        },
+        {
+            "check_id": "USB-001",
+            "name": "Removable Media Restrictions",
+            "category": "System Hardening",
+            "status": "FAIL",
+            "severity": "HIGH",
+            "description": "Checks whether USB mass storage is blocked based on the USBSTOR service configuration.",
+            "explanation": "USB mass storage does not appear to be blocked. USBSTOR is not disabled.",
+            "evidence": {
+                "usbstor_start_value": 3,
+                "usb_storage_blocked": false,
+                "block_usb_storage_required": true
+            },
+            "recommendation": "Disable USB mass storage access if removable media should be restricted in this environment.",
+            "business_impact": "Allowing USB storage increases the risk of malware introduction and unauthorized transfer of sensitive data.",
+            "timestamp": "2026-04-09T08:54:41.354519"
+        }
+    ]
+}
