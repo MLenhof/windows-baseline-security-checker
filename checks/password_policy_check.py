@@ -1,4 +1,3 @@
-import os
 from models.finding import Finding
 from utils.config_loader import load_config
 from utils.powershell import run_powershell
@@ -14,16 +13,16 @@ def parse_secedit_value(lines, key):
 def run_check() -> Finding:
     description = "Checks password policy settings including minimum length and password complexity."
 
-    export_path = r"$env:TEMP\security_policy_export.inf"
-
     try:
         config = load_config()
         min_length_required = config.get("min_password_length", 8)
         complexity_required = config.get("require_password_complexity", True)
 
-        command = rf"""
-        secedit /export /cfg "$env:TEMP\security_policy_export.inf" | Out-Null
-        Get-Content "$env:TEMP\security_policy_export.inf"
+        command = r"""
+        $exportPath = "$env:TEMP\security_policy_export.inf"
+        secedit /export /cfg $exportPath | Out-Null
+        Get-Content $exportPath
+        Remove-Item $exportPath -Force -ErrorAction SilentlyContinue
         """
 
         output = run_powershell(command)

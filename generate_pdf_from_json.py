@@ -1,25 +1,25 @@
 import json
 import os
+import sys
 from utils.pdf_report import build_pdf_report
 
-# --- CONFIG ---
-# Name of your sanitized JSON file inside sample_reports
-json_filename = "sanitized_security_report.json"
-# ----------------
 
-# Build full paths
-json_path = os.path.join("sample_reports", json_filename)
+def generate_pdf(json_path: str) -> str:
+    pdf_path = os.path.splitext(json_path)[0] + ".pdf"
 
-# Output PDF will have same name but .pdf
-pdf_filename = json_filename.replace(".json", ".pdf")
-pdf_path = os.path.join("sample_reports", pdf_filename)
+    with open(json_path, "r", encoding="utf-8") as f:
+        report = json.load(f)
 
-# Load JSON report
-with open(json_path, "r", encoding="utf-8") as f:
-    report = json.load(f)
+    build_pdf_report(report, pdf_path)
+    return pdf_path
 
-# Generate PDF
-build_pdf_report(report, pdf_path)
 
-print(f"PDF created successfully:")
-print(f"{pdf_path}")
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        default_json = os.path.join("sample_reports", "sanitized_security_report.json")
+        json_path = default_json
+    else:
+        json_path = sys.argv[1]
+
+    pdf_path = generate_pdf(json_path)
+    print(f"PDF created successfully: {pdf_path}")
